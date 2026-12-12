@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "ngo_connect",
 		"logo": "/assets/ngo_connect/images/ngoconnect-logo.svg",
 		"title": "NGO Connect",
-		"route": "/desk/ngo-connect",
+		"route": "/app/ngo-connect",
 		"has_permission": "ngo_connect.utils.roles.has_app_permission",
 	}
 ]
