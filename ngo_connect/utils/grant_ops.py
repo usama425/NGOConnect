@@ -82,11 +82,15 @@ def position(doc) -> None:
 		doc.time_elapsed, doc.spend_rate = p["time_pct"], p["spend_pct"]
 		doc.spending_status = p["status"] if doc.status in LIVE else ""
 	if not doc.is_new():
-		doc.next_report_due = frappe.db.get_value(
-			"NGO Grant Report",
-			{"grant": doc.name, "status": ["in", ["Due", "In Progress", "Revision Requested"]]},
-			"min(due_date)",
-		)
+		doc.next_report_due = next_report_due(doc.name)
+
+
+def next_report_due(grant: str):
+	return frappe.db.sql(
+		"""select min(due_date) from `tabNGO Grant Report`
+		where grant = %s and status in ('Due', 'In Progress', 'Revision Requested')""",
+		grant,
+	)[0][0]
 
 
 def after_save(doc) -> None:
