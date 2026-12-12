@@ -1,0 +1,9 @@
+{% extends "templates/emails/ngo_connect_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("See you tomorrow, {0}!").format(name) }}</h2>
+<p>{{ _("You are signed up for {0} on {1}, {2} to {3}.").format(shift.title, frappe.utils.formatdate(shift.shift_date), start, end) }}</p>
+{% if shift.location %}<p>{{ _("Where: {0}").format(shift.location) }}</p>{% else %}{{ "" }}{% endif %}
+{% set url = frappe.utils.get_url("/my-volunteering") %}
+{% set button = _("Open my shifts") %}
+{% include "templates/emails/ngo_connect_button.html" %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "templates/emails/ngo_connect_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Thank you, {0}!").format(doc.donor_name or doc.donor) }}</h2>
+<p>{{ _("We have received your gift of {0}.").format(frappe.utils.fmt_money(doc.amount, currency=doc.currency)) }}</p>
+{% if message %}<p>{{ message }}</p>{% else %}{{ "" }}{% endif %}
+{% if doc.tribute_type and doc.tribute_name %}<p>{{ _("Your gift was made {0} {1}.").format(_(doc.tribute_type)|lower, doc.tribute_name) }}</p>{% else %}{{ "" }}{% endif %}
+{% if doc.receipt_number %}<p style="font-size: 13px; color: #4b5563;">{{ _("Your tax receipt {0} is attached.").format(doc.receipt_number) }}</p>{% else %}{{ "" }}{% endif %}
+<p style="font-size: 13px; color: #4b5563;">{{ _("Reference: {0}").format(doc.name) }}</p>
+{% endblock %}
