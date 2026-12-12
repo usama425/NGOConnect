@@ -10,6 +10,11 @@ frappe.ui.form.on("NGO Donor", {
 		frm.add_custom_button(__("Log Interaction"), () => frappe.new_doc("NGO Interaction", { donor: frm.doc.name }), __("Create"));
 		frm.add_custom_button(__("Donations"), () => frappe.set_route("List", "NGO Donation", { donor: frm.doc.name }), __("View"));
 		frm.add_custom_button(__("Interactions"), () => frappe.set_route("List", "NGO Interaction", { donor: frm.doc.name }), __("View"));
+		if (frm.doc.email && !frm.doc.user) {
+			frm.add_custom_button(__("Invite to Donor Portal"), () =>
+				frappe.call({ method: "ngo_connect.api.invite_donor", args: { donor: frm.doc.name } }).then(() => frm.reload_doc())
+			, __("Actions"));
+		}
 		frm.add_custom_button(__("Recalculate Giving"), () => frm.call("recalculate").then(() => frm.reload_doc()), __("Actions"));
 		frm.add_custom_button(__("Find Duplicates"), () =>
 			frm.call("find_duplicates").then((r) => {
