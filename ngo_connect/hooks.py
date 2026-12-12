@@ -26,3 +26,14 @@ after_install = "ngo_connect.install.after_install"
 after_migrate = "ngo_connect.install.after_migrate"
 before_uninstall = "ngo_connect.install.before_uninstall"
 before_tests = "ngo_connect.install.before_tests"
+
+# Donor and volunteer portals
+portal_menu_items = [
+	{"title": "My Giving", "route": "/my-giving", "role": "NGO Donor"},
+	{"title": "My Volunteering", "route": "/my-volunteering", "role": "NGO Volunteer"},
+]
+
+scheduler_events = {
+	# recurring gifts, RFM segments, indicators, grant positions and reminders
+	"daily": ["ngo_connect.tasks.daily"],
+}

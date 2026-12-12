@@ -1,0 +1,112 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="nc-web">
+	{% if thanks %}
+	<div class="nc-card">
+		<div class="nc-done">{{ _("Thank you for your gift!") if thanks == "received" else _("Thank you! We are confirming your payment.") }}</div>
+		<p style="margin-top: 12px;">{{ _("A receipt is on its way to your inbox.") if thanks == "received" else _("You will get a receipt by email as soon as it is confirmed.") }}</p>
+	</div>
+	{% elif not enabled %}
+	<div class="nc-card"><h2>{{ _("Online giving is closed at the moment") }}</h2><p>{{ _("Please contact us to make a gift.") }}</p></div>
+	{% else %}
+	<div class="nc-card">
+		<h2>{{ title|e }}</h2>
+		<p class="nc-meta">{{ _("Every gift helps. You will get a receipt by email.") }}</p>
+		{% for c in campaigns %}
+		<div style="margin: 14px 0;">
+			<b>{{ c.campaign_name|e }}</b>{{ (" · " ~ c.description|e) if c.description else "" }}
+			{% if c.goal %}
+			<div class="nc-goal"><div style="width: {{ [c.progress or 0, 100]|min }}%;"></div></div>
+			<div class="nc-meta">{{ _("{0} raised of {1}").format(symbol ~ frappe.utils.fmt_money(c.raised or 0, precision=0), symbol ~ frappe.utils.fmt_money(c.goal, precision=0)) }}</div>
+			{% else %}{{ "" }}{% endif %}
+		</div>
+		{% endfor %}
+		<form class="nc-donate">
+			<label>{{ _("Amount") }} ({{ currency }})</label>
+			<div class="nc-amounts">
+				{% for a in amounts %}<button type="button" data-amount="{{ a }}">{{ symbol }}{{ a }}</button>{% endfor %}
+			</div>
+			<input type="number" name="amount" min="1" step="any" placeholder="{{ _('Other amount') }}">
+			{% if campaigns %}
+			<label>{{ _("Give to") }}</label>
+			<select name="campaign">
+				<option value="">{{ _("Where it is needed most") }}</option>
+				{% for c in campaigns %}<option value="{{ c.name|e }}" {{ "selected" if c.name == preselect else "" }}>{{ c.campaign_name|e }}</option>{% endfor %}
+			</select>
+			{% else %}{{ "" }}{% endif %}
+			<label>{{ _("Your name") }} *</label>
+			<input type="text" name="name" autocomplete="name">
+			<label>{{ _("Email") }} *</label>
+			<input type="email" name="email" autocomplete="email">
+			<label>{{ _("Phone") }}</label>
+			<input type="tel" name="phone" autocomplete="tel">
+			<label>{{ _("Dedicate this gift") }}</label>
+			<select name="tribute_type">
+				<option value="">{{ _("No dedication") }}</option>
+				<option value="In Honour Of">{{ _("In honour of") }}</option>
+				<option value="In Memory Of">{{ _("In memory of") }}</option>
+			</select>
+			<input type="text" name="tribute_name" placeholder="{{ _('Name') }}" style="margin-top: 6px;">
+			<p style="margin-top: 12px; font-size: 14px;">
+				<label style="font-weight: 400; display: inline;"><input type="checkbox" name="wants_receipt" checked> {{ _("Send me a tax receipt") }}</label><br>
+				<label style="font-weight: 400; display: inline;"><input type="checkbox" name="email_optin"> {{ _("Email me news about our work") }}</label><br>
+				<label style="font-weight: 400; display: inline;"><input type="checkbox" name="anonymous"> {{ _("Keep my name private") }}</label>
+			</p>
+			<p class="nc-error text-danger" style="display: none;"></p>
+			<button class="btn btn-primary btn-lg" type="submit">{{ _("Give now") }}</button>
+		</form>
+		<div class="nc-pledged" style="display: none;">
+			<div class="nc-done">{{ _("Thank you! Your gift is recorded as") }} <span class="nc-ref"></span>.</div>
+			<h4>{{ _("How to pay") }}</h4>
+			<div class="nc-note nc-instructions"></div>
+			<p class="nc-meta">{{ _("Please quote the reference with your transfer. We will email your receipt when it arrives.") }}</p>
+		</div>
+	</div>
+	<script>
+	frappe.ready(function () {
+		const form = document.querySelector(".nc-donate");
+		const error = form.querySelector(".nc-error");
+		form.querySelectorAll(".nc-amounts button").forEach((b) =>
+			b.addEventListener("click", () => {
+				form.querySelectorAll(".nc-amounts button").forEach((x) => x.classList.remove("active"));
+				b.classList.add("active");
+				form.amount.value = b.dataset.amount;
+			})
+		);
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const data = {};
+			new FormData(form).forEach((v, k) => (data[k] = v));
+			["wants_receipt", "email_optin", "anonymous"].forEach((k) => (data[k] = form[k].checked ? 1 : 0));
+			frappe.call({
+				method: "ngo_connect.api.donate",
+				type: "POST",
+				args: { data },
+				btn: form.querySelector("button[type=submit]"),
+				callback: (r) => {
+					const m = r.message || {};
+					if (!m.ok) {
+						error.textContent = m.message;
+						error.style.display = "";
+						return;
+					}
+					if (m.redirect) {
+						window.location.href = m.redirect;
+						return;
+					}
+					form.style.display = "none";
+					const done = document.querySelector(".nc-pledged");
+					done.querySelector(".nc-ref").textContent = m.reference;
+					done.querySelector(".nc-instructions").textContent = m.instructions;
+					done.style.display = "";
+				},
+			});
+		});
+	});
+	</script>
+	{% endif %}
+</div>
+{% endblock %}

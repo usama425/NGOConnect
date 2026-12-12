@@ -1,0 +1,53 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="nc-web" style="margin-top: 0;">
+	<h2>{{ title }}</h2>
+	{% if not donor %}
+	<div class="nc-card"><p>{{ _("We could not find gifts under your email address. If you gave with another address, please contact us.") }}</p></div>
+	{% else %}
+	<div class="nc-card">
+		<p>{{ _("Thank you, {0}. You have given {1} in total.").format(donor.donor_name|e, frappe.utils.fmt_money(donor.total_given or 0, currency=donor.currency)) }}</p>
+		{% if data.years %}
+		<table class="nc-list">
+			<tr><th>{{ _("Year") }}</th><th style="text-align: right;">{{ _("Given") }}</th></tr>
+			{% for year, total in data.years %}<tr><td>{{ year }}</td><td style="text-align: right;">{{ frappe.utils.fmt_money(total, currency=donor.currency) }}</td></tr>{% endfor %}
+		</table>
+		{% else %}{{ "" }}{% endif %}
+	</div>
+	{% if data.recurring %}
+	<div class="nc-card">
+		<h4>{{ _("Regular gifts") }}</h4>
+		<table class="nc-list">
+			{% for r in data.recurring %}<tr><td>{{ frappe.utils.fmt_money(r.amount, currency=r.currency) }} {{ _(r.frequency)|lower }}</td><td>{{ _(r.status) }}</td><td>{{ (_("next on {0}").format(frappe.utils.formatdate(r.next_date))) if r.next_date and r.status == "Active" else "" }}</td></tr>{% endfor %}
+		</table>
+	</div>
+	{% else %}{{ "" }}{% endif %}
+	<div class="nc-card">
+		<h4>{{ _("Gifts") }}</h4>
+		<table class="nc-list">
+			<tr><th>{{ _("Date") }}</th><th>{{ _("For") }}</th><th style="text-align: right;">{{ _("Amount") }}</th><th>{{ _("Receipt") }}</th></tr>
+			{% for g in data.gifts %}
+			<tr>
+				<td>{{ frappe.utils.formatdate(g.donation_date) }}</td>
+				<td>{{ g.campaign or g.fund or "" }}</td>
+				<td style="text-align: right;">{{ frappe.utils.fmt_money(g.amount, currency=g.currency) }}</td>
+				<td>{% if g.receipt_number %}<a href="/api/method/ngo_connect.api.my_receipt?donation={{ g.name|urlencode }}">{{ g.receipt_number }}</a>{% else %}{{ "" }}{% endif %}</td>
+			</tr>
+			{% endfor %}
+		</table>
+	</div>
+	{% if data.statements %}
+	<div class="nc-card">
+		<h4>{{ _("Annual statements") }}</h4>
+		<table class="nc-list">
+			{% for s in data.statements %}<tr><td>{{ s.fiscal_year }}</td><td style="text-align: right;">{{ frappe.utils.fmt_money(s.total_amount, currency=s.currency) }}</td><td><a href="/api/method/ngo_connect.api.my_statement?name={{ s.name|urlencode }}">{{ _("Download") }}</a></td></tr>{% endfor %}
+		</table>
+	</div>
+	{% else %}{{ "" }}{% endif %}
+	<p><a class="btn btn-primary" href="/donate">{{ _("Give again") }}</a></p>
+	{% endif %}
+</div>
+{% endblock %}
