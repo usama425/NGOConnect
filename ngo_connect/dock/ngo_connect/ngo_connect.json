@@ -1,0 +1,55 @@
+{
+ "app": "ngo_connect",
+ "creation": "2026-12-12 20:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-12 20:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "ngo_connect",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "heart-handshake",
+   "link_to": "NGO Fundraising",
+   "title": "Fundraising"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "landmark",
+   "link_to": "NGO Grants",
+   "title": "Grants"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "sprout",
+   "link_to": "NGO Programs",
+   "title": "Programs"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "users",
+   "link_to": "NGO Volunteers",
+   "title": "Volunteers"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "NGO Setup",
+   "title": "Setup"
+  }
+ ]
+}
