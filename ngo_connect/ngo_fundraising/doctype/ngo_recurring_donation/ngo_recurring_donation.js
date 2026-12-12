@@ -3,8 +3,8 @@ frappe.ui.form.on("NGO Recurring Donation", {
 		if (frm.is_new()) return;
 		const set = (status, ask) => () =>
 			ask
-				? frappe.prompt({ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 }, (v) => frm.call("set_status", { status, reason: v.reason }).then(() => frm.reload_doc()))
-				: frm.call("set_status", { status }).then(() => frm.reload_doc());
+				? frappe.prompt({ fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 }, (v) => frm.call("change_status", { status, reason: v.reason }).then(() => frm.reload_doc()))
+				: frm.call("change_status", { status }).then(() => frm.reload_doc());
 		if (frm.doc.status === "Active") {
 			frm.add_custom_button(__("Pause"), set("Paused"), __("Actions"));
 			frm.add_custom_button(__("Cancel"), set("Cancelled", true), __("Actions"));
