@@ -28,7 +28,7 @@ class NGORecurringDonation(Document):
 			self.status = "Ended"
 
 	@frappe.whitelist()
-	def set_status(self, status: str, reason: str | None = None):
+	def change_status(self, status: str, reason: str | None = None):
 		from ngo_connect.utils.roles import require_fundraising
 
 		require_fundraising()
