@@ -1,0 +1,71 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="nc-web">
+	<div class="nc-card">
+		<h2>{{ title|e }}</h2>
+		{% if not enabled %}
+		<p>{{ _("We are not taking volunteer applications right now.") }}</p>
+		{% else %}
+		<p class="nc-meta">{{ _("Tell us a little about yourself and when you can help.") }}</p>
+		<form class="nc-apply">
+			<label>{{ _("Your name") }} *</label>
+			<input type="text" name="name" autocomplete="name">
+			<label>{{ _("Email") }} *</label>
+			<input type="email" name="email" autocomplete="email">
+			<label>{{ _("Phone") }}</label>
+			<input type="tel" name="phone" autocomplete="tel">
+			{% if skills %}
+			<label>{{ _("Skills") }}</label>
+			<p style="font-size: 14px;">{% for s in skills %}<label style="font-weight: 400; display: inline-block; margin-right: 14px;"><input type="checkbox" name="skills" value="{{ s|e }}"> {{ s|e }}</label>{% endfor %}</p>
+			{% else %}{{ "" }}{% endif %}
+			<label>{{ _("Days you can usually help") }}</label>
+			<p style="font-size: 14px;">{% for key, label in days %}<label style="font-weight: 400; display: inline-block; margin-right: 14px;"><input type="checkbox" name="days" value="{{ key }}"> {{ label }}</label>{% endfor %}</p>
+			<label>{{ _("Best time") }}</label>
+			<select name="time_preference">
+				<option value="Any">{{ _("Any time") }}</option>
+				<option value="Mornings">{{ _("Mornings") }}</option>
+				<option value="Afternoons">{{ _("Afternoons") }}</option>
+				<option value="Evenings">{{ _("Evenings") }}</option>
+			</select>
+			<label>{{ _("Why would you like to volunteer?") }}</label>
+			<textarea name="motivation"></textarea>
+			<p class="nc-error text-danger" style="display: none; margin-top: 10px;"></p>
+			<button class="btn btn-primary" type="submit" style="margin-top: 14px;">{{ _("Send application") }}</button>
+		</form>
+		<div class="nc-done nc-thanks" style="display: none;"></div>
+		<script>
+		frappe.ready(function () {
+			const form = document.querySelector(".nc-apply");
+			const error = form.querySelector(".nc-error");
+			form.addEventListener("submit", (e) => {
+				e.preventDefault();
+				const data = { skills: [], days: [] };
+				new FormData(form).forEach((v, k) => (Array.isArray(data[k]) ? data[k].push(v) : (data[k] = v)));
+				frappe.call({
+					method: "ngo_connect.api.volunteer_apply",
+					type: "POST",
+					args: { data },
+					btn: form.querySelector("button"),
+					callback: (r) => {
+						const m = r.message || {};
+						if (!m.ok) {
+							error.textContent = m.message;
+							error.style.display = "";
+							return;
+						}
+						form.style.display = "none";
+						const done = document.querySelector(".nc-thanks");
+						done.textContent = m.message;
+						done.style.display = "";
+					},
+				});
+			});
+		});
+		</script>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

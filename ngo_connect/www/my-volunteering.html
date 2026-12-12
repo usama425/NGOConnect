@@ -1,0 +1,72 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="nc-web" style="margin-top: 0;">
+	<h2>{{ title }}</h2>
+	{% if not data %}
+	<div class="nc-card"><p>{{ _("Your volunteer account is not active yet. We will email you once your application is approved.") }}</p><p><a href="/volunteer">{{ _("Apply to volunteer") }}</a></p></div>
+	{% else %}
+	<div class="nc-card">
+		<p>{{ _("Hello {0}! You have given {1} hours, {2} this year. Thank you.").format(data.volunteer.volunteer_name|e, frappe.utils.flt(data.volunteer.total_hours, 1), frappe.utils.flt(data.volunteer.hours_this_year, 1)) }}</p>
+	</div>
+	<div class="nc-card">
+		<h4>{{ _("Your shifts") }}</h4>
+		{% if data.mine %}
+		<table class="nc-list">
+			{% for s in data.mine %}
+			<tr><td>{{ frappe.utils.formatdate(s.shift_date) }} {{ t(s.start_time) }}–{{ t(s.end_time) }}</td><td>{{ s.title|e }}{{ (" · " ~ s.location|e) if s.location else "" }}</td><td><button class="btn btn-xs btn-default nc-shift" data-shift="{{ s.name|e }}" data-join="0">{{ _("Withdraw") }}</button></td></tr>
+			{% endfor %}
+		</table>
+		{% else %}<p class="nc-meta">{{ _("You are not on any upcoming shift.") }}</p>{% endif %}
+	</div>
+	<div class="nc-card">
+		<h4>{{ _("Shifts that need help") }}</h4>
+		{% if data.open %}
+		<table class="nc-list">
+			{% for s in data.open %}
+			<tr><td>{{ frappe.utils.formatdate(s.shift_date) }} {{ t(s.start_time) }}–{{ t(s.end_time) }}</td><td>{{ s.title|e }}{{ (" · " ~ s.location|e) if s.location else "" }}<br><span class="nc-meta">{{ _("{0} of {1} places taken").format(s.filled or 0, s.volunteers_needed) }}</span></td><td><button class="btn btn-xs btn-primary nc-shift" data-shift="{{ s.name|e }}" data-join="1">{{ _("Sign up") }}</button></td></tr>
+			{% endfor %}
+		</table>
+		{% else %}<p class="nc-meta">{{ _("No open shifts right now.") }}</p>{% endif %}
+	</div>
+	<div class="nc-card">
+		<h4>{{ _("Log hours") }}</h4>
+		<form class="nc-hours">
+			<label>{{ _("Date") }}</label><input type="date" name="work_date">
+			<label>{{ _("Hours") }}</label><input type="number" name="hours" min="0.25" max="24" step="0.25">
+			<label>{{ _("What you did") }}</label><input type="text" name="activity">
+			<button class="btn btn-default" type="submit" style="margin-top: 10px;">{{ _("Send for approval") }}</button>
+		</form>
+		{% if data.hours %}
+		<table class="nc-list" style="margin-top: 14px;">
+			{% for h in data.hours %}<tr><td>{{ frappe.utils.formatdate(h.work_date) }}</td><td>{{ h.activity or "" }}</td><td>{{ frappe.utils.flt(h.hours, 2) }} h</td><td>{{ _("Approved") if h.docstatus == 1 else _("Waiting for approval") }}</td></tr>{% endfor %}
+		</table>
+		{% else %}{{ "" }}{% endif %}
+	</div>
+	<script>
+	frappe.ready(function () {
+		document.querySelectorAll(".nc-shift").forEach((b) =>
+			b.addEventListener("click", () =>
+				frappe.call({
+					method: "ngo_connect.api.shift_signup",
+					type: "POST",
+					args: { shift: b.dataset.shift, join: b.dataset.join },
+					btn: b,
+					callback: () => window.location.reload(),
+				})
+			)
+		);
+		const form = document.querySelector(".nc-hours");
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const data = {};
+			new FormData(form).forEach((v, k) => (data[k] = v));
+			frappe.call({ method: "ngo_connect.api.log_hours", type: "POST", args: { data }, btn: form.querySelector("button"), callback: () => window.location.reload() });
+		});
+	});
+	</script>
+	{% endif %}
+</div>
+{% endblock %}
