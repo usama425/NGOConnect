@@ -1,0 +1,40 @@
+/* NGO Connect desk styles */
+.nc-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.nc-kpi { display: block; padding: 14px 16px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); text-decoration: none !important; }
+a.nc-kpi[href]:hover { border-color: var(--primary); }
+.nc-kpi-value { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.nc-kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.nc-kpi.green .nc-kpi-value { color: var(--green-600); }
+.nc-kpi.orange .nc-kpi-value { color: var(--orange-600); }
+.nc-kpi.red .nc-kpi-value { color: var(--red-600); }
+.nc-kpi.blue .nc-kpi-value { color: var(--blue-600); }
+.nc-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.nc-panel h5 { margin: 0 0 10px; font-weight: 600; }
+.nc-table { width: 100%; font-size: 12.5px; }
+.nc-table th { color: var(--text-muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
+.nc-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.nc-table .num { text-align: right; white-space: nowrap; }
+.nc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.nc-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .nc-grid-2, .nc-grid-3 { grid-template-columns: 1fr; } }
+.nc-muted { color: var(--text-muted); }
+.nc-empty { color: var(--text-muted); padding: 18px; text-align: center; }
+.nc-pass { color: var(--green-600); font-weight: 600; }
+.nc-fail { color: var(--red-600); font-weight: 600; }
+.nc-plan td { padding: 3px 10px 3px 0; }
+.nc-plan th { padding: 3px 10px 3px 0; color: var(--text-muted); font-weight: 500; }
+.nc-progress { height: 8px; border-radius: 4px; background: var(--subtle-fg); overflow: hidden; }
+.nc-progress > div { height: 100%; background: var(--primary); }
+.nc-progress.green > div { background: var(--green-500); }
+.nc-progress.orange > div { background: var(--orange-500); }
+.nc-progress.red > div { background: var(--red-500); }
+/* shift board */
+.nc-board { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; }
+.nc-day h6 { margin: 0 0 6px; font-weight: 600; }
+.nc-day.today h6 { color: var(--primary); }
+.nc-shift { background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--gray-400); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; cursor: pointer; }
+.nc-shift.full { border-left-color: var(--green-500); }
+.nc-shift.short { border-left-color: var(--orange-500); }
+.nc-shift.empty { border-left-color: var(--red-500); }
+.nc-shift .nc-shift-title { font-weight: 600; font-size: 13px; }
+.nc-shift .nc-people { margin-top: 4px; color: var(--text-muted); }
