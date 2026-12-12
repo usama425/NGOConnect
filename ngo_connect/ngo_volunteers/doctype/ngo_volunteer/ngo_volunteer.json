@@ -1,0 +1,325 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "volunteer_name",
+  "email",
+  "phone",
+  "cb_1",
+  "status",
+  "joined_on",
+  "user",
+  "skills_section",
+  "skills",
+  "time_preference",
+  "motivation",
+  "cb_2",
+  "avail_mon",
+  "avail_tue",
+  "avail_wed",
+  "avail_thu",
+  "avail_fri",
+  "avail_sat",
+  "avail_sun",
+  "check_section",
+  "background_check",
+  "check_date",
+  "cb_3",
+  "check_expires",
+  "check_reference",
+  "emergency_section",
+  "emergency_name",
+  "cb_4",
+  "emergency_phone",
+  "hours_section",
+  "total_hours",
+  "hours_this_year",
+  "cb_5",
+  "last_shift_on",
+  "hours_value",
+  "currency"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "VOL-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "VOL-.#####"
+  },
+  {
+   "fieldname": "volunteer_name",
+   "fieldtype": "Data",
+   "label": "Volunteer Name",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Applicant\nActive\nInactive\nRejected",
+   "default": "Applicant",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "joined_on",
+   "fieldtype": "Date",
+   "label": "Joined On"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Website User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "skills_section",
+   "fieldtype": "Section Break",
+   "label": "Skills and Availability"
+  },
+  {
+   "fieldname": "skills",
+   "fieldtype": "Table MultiSelect",
+   "label": "Skills",
+   "options": "NGO Volunteer Skill Item"
+  },
+  {
+   "fieldname": "time_preference",
+   "fieldtype": "Select",
+   "label": "Time Preference",
+   "options": "Any\nMornings\nAfternoons\nEvenings",
+   "default": "Any"
+  },
+  {
+   "fieldname": "motivation",
+   "fieldtype": "Small Text",
+   "label": "Why They Want to Volunteer"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "avail_mon",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "fieldname": "avail_tue",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "fieldname": "avail_wed",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "fieldname": "avail_thu",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "fieldname": "avail_fri",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "fieldname": "avail_sat",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "fieldname": "avail_sun",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "fieldname": "check_section",
+   "fieldtype": "Section Break",
+   "label": "Background Check"
+  },
+  {
+   "fieldname": "background_check",
+   "fieldtype": "Select",
+   "label": "Background Check",
+   "options": "Not Required\nPending\nCleared\nFailed",
+   "default": "Not Required"
+  },
+  {
+   "fieldname": "check_date",
+   "fieldtype": "Date",
+   "label": "Checked on"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "check_expires",
+   "fieldtype": "Date",
+   "label": "Expires on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_reference",
+   "fieldtype": "Data",
+   "label": "Check Reference"
+  },
+  {
+   "fieldname": "emergency_section",
+   "fieldtype": "Section Break",
+   "label": "Emergency Contact",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "emergency_name",
+   "fieldtype": "Data",
+   "label": "Name"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "emergency_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "hours_section",
+   "fieldtype": "Section Break",
+   "label": "Hours"
+  },
+  {
+   "fieldname": "total_hours",
+   "fieldtype": "Float",
+   "label": "Total Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hours_this_year",
+   "fieldtype": "Float",
+   "label": "Hours This Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_shift_on",
+   "fieldtype": "Date",
+   "label": "Last Shift On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hours_value",
+   "fieldtype": "Currency",
+   "label": "Value of Time Given",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Volunteers",
+ "name": "NGO Volunteer",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "NGO Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "NGO Volunteer Coordinator",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "NGO Program Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "volunteer_name,email,status",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "volunteer_name",
+ "track_changes": 1
+}

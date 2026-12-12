@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "volunteer",
+  "volunteer_name",
+  "status",
+  "hours",
+  "signed_up_via",
+  "hours_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "volunteer",
+   "fieldtype": "Link",
+   "label": "Volunteer",
+   "options": "NGO Volunteer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "volunteer_name",
+   "fieldtype": "Data",
+   "label": "Volunteer Name",
+   "fetch_from": "volunteer.volunteer_name",
+   "in_list_view": 1,
+   "columns": 3,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Signed Up\nConfirmed\nAttended\nNo Show\nCancelled",
+   "default": "Signed Up",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "hours",
+   "fieldtype": "Float",
+   "label": "Hours",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "signed_up_via",
+   "fieldtype": "Select",
+   "label": "Via",
+   "options": "Desk\nPortal",
+   "default": "Desk",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "hours_entry",
+   "fieldtype": "Link",
+   "label": "Hours Entry",
+   "options": "NGO Volunteer Hours",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Volunteers",
+ "name": "NGO Shift Signup",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
