@@ -1,0 +1,6 @@
+{% extends "templates/emails/ngo_connect_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Your {0} giving statement").format(doc.fiscal_year) }}</h2>
+<p>{{ _("Dear {0},").format(doc.donor_name or doc.donor) }}</p>
+<p>{{ _("Thank you for giving {0} during the year. Your statement for tax purposes is attached.").format(frappe.utils.fmt_money(doc.total_amount, currency=doc.currency)) }}</p>
+{% endblock %}
