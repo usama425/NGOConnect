@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "organisation_name",
+  "registration_number",
+  "cb_1",
+  "currency",
+  "fiscal_year_start_month",
+  "lapse_months",
+  "receipts_tab",
+  "tax_receipts",
+  "receipt_prefix",
+  "minimum_receipt_amount",
+  "cb_2",
+  "receipt_signatory",
+  "receipt_signature",
+  "receipt_text",
+  "thanks_section",
+  "send_thank_you",
+  "cb_3",
+  "thank_you_message",
+  "donation_page_tab",
+  "donation_page_enabled",
+  "suggested_amounts",
+  "default_fund",
+  "default_campaign",
+  "cb_4",
+  "payment_gateway",
+  "bank_instructions",
+  "volunteers_tab",
+  "volunteer_page_enabled",
+  "hour_value",
+  "cb_5",
+  "background_check_months",
+  "auto_approve_shift_hours"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "organisation_name",
+   "fieldtype": "Data",
+   "label": "Organisation Name",
+   "default": "NGO Connect",
+   "description": "Shown on receipts, emails and the donation and portal pages."
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Charity Registration Number"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "description": "Donations are recorded in this currency unless another is chosen."
+  },
+  {
+   "fieldname": "fiscal_year_start_month",
+   "fieldtype": "Select",
+   "label": "Fiscal Year Starts in Month",
+   "options": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
+   "default": "1"
+  },
+  {
+   "fieldname": "lapse_months",
+   "fieldtype": "Int",
+   "label": "A Donor Lapses after (months)",
+   "default": "18"
+  },
+  {
+   "fieldname": "receipts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Receipts"
+  },
+  {
+   "fieldname": "tax_receipts",
+   "fieldtype": "Check",
+   "label": "Issue Tax Receipts",
+   "default": "1",
+   "description": "Donations from donors who want receipts get a receipt number when they are received."
+  },
+  {
+   "fieldname": "receipt_prefix",
+   "fieldtype": "Data",
+   "label": "Receipt Number Prefix",
+   "default": "RCPT-"
+  },
+  {
+   "fieldname": "minimum_receipt_amount",
+   "fieldtype": "Currency",
+   "label": "Smallest Gift That Gets a Receipt",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receipt_signatory",
+   "fieldtype": "Data",
+   "label": "Signed by"
+  },
+  {
+   "fieldname": "receipt_signature",
+   "fieldtype": "Attach Image",
+   "label": "Signature"
+  },
+  {
+   "fieldname": "receipt_text",
+   "fieldtype": "Small Text",
+   "label": "Receipt Wording",
+   "default": "No goods or services were provided in exchange for this gift unless stated."
+  },
+  {
+   "fieldname": "thanks_section",
+   "fieldtype": "Section Break",
+   "label": "Thank You"
+  },
+  {
+   "fieldname": "send_thank_you",
+   "fieldtype": "Check",
+   "label": "Email a Thank You with the Receipt",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "thank_you_message",
+   "fieldtype": "Small Text",
+   "label": "Thank You Message",
+   "default": "Thank you for your generous gift. It makes our work possible."
+  },
+  {
+   "fieldname": "donation_page_tab",
+   "fieldtype": "Tab Break",
+   "label": "Donation Page"
+  },
+  {
+   "fieldname": "donation_page_enabled",
+   "fieldtype": "Check",
+   "label": "Accept Donations on /donate",
+   "default": "1"
+  },
+  {
+   "fieldname": "suggested_amounts",
+   "fieldtype": "Data",
+   "label": "Suggested Amounts",
+   "default": "25, 50, 100, 250",
+   "description": "Comma separated."
+  },
+  {
+   "fieldname": "default_fund",
+   "fieldtype": "Link",
+   "label": "Default Fund",
+   "options": "NGO Fund"
+  },
+  {
+   "fieldname": "default_campaign",
+   "fieldtype": "Link",
+   "label": "Default Campaign",
+   "options": "NGO Campaign"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_gateway",
+   "fieldtype": "Data",
+   "label": "Payment Gateway",
+   "description": "Name of a Payment Gateway from the Payments app. Empty: donors pledge online and pay by bank transfer."
+  },
+  {
+   "fieldname": "bank_instructions",
+   "fieldtype": "Small Text",
+   "label": "Bank Transfer Instructions"
+  },
+  {
+   "fieldname": "volunteers_tab",
+   "fieldtype": "Tab Break",
+   "label": "Volunteers"
+  },
+  {
+   "fieldname": "volunteer_page_enabled",
+   "fieldtype": "Check",
+   "label": "Accept Volunteer Applications on /volunteer",
+   "default": "1"
+  },
+  {
+   "fieldname": "hour_value",
+   "fieldtype": "Currency",
+   "label": "Value of a Volunteer Hour",
+   "options": "currency",
+   "description": "Used to report the value of donated time."
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "background_check_months",
+   "fieldtype": "Int",
+   "label": "Background Checks Are Valid for (months)",
+   "default": "36"
+  },
+  {
+   "fieldname": "auto_approve_shift_hours",
+   "fieldtype": "Check",
+   "label": "Approve Hours from Attended Shifts Automatically",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Setup",
+ "name": "NGO Connect Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "NGO Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "NGO Fundraiser",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "NGO Grants Officer",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "NGO Program Officer",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "NGO Volunteer Coordinator",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
