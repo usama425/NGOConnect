@@ -1,0 +1,543 @@
+{
+ "charts": [
+  {
+   "chart_name": "NGO Gifts Received",
+   "label": "Gifts Received"
+  },
+  {
+   "chart_name": "NGO Donors by Segment",
+   "label": "Donors by Segment"
+  },
+  {
+   "chart_name": "NGO Gifts by Mode",
+   "label": "Gifts by Mode"
+  },
+  {
+   "chart_name": "NGO Volunteer Hours",
+   "label": "Volunteer Hours"
+  }
+ ],
+ "content": "[{\"id\": \"ncw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today</b></span>\", \"col\": 12}}, {\"id\": \"ncw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"NGO Gifts to Confirm\", \"col\": 4}}, {\"id\": \"ncw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"NGO Active Donors\", \"col\": 4}}, {\"id\": \"ncw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"NGO Open Pledges\", \"col\": 4}}, {\"id\": \"ncw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"NGO Active Grants\", \"col\": 4}}, {\"id\": \"ncw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"NGO Active Beneficiaries\", \"col\": 4}}, {\"id\": \"ncw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"NGO Volunteer Applicants\", \"col\": 4}}, {\"id\": \"ncw0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ncw0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"NGO Dashboard\", \"col\": 3}}, {\"id\": \"ncw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shift Board\", \"col\": 3}}, {\"id\": \"ncw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Donations\", \"col\": 3}}, {\"id\": \"ncw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Donors\", \"col\": 3}}, {\"id\": \"ncw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Grants\", \"col\": 3}}, {\"id\": \"ncw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Volunteers\", \"col\": 3}}, {\"id\": \"ncw0000014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ncw0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"NGO Gifts Received\", \"col\": 6}}, {\"id\": \"ncw0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"NGO Donors by Segment\", \"col\": 6}}, {\"id\": \"ncw0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"NGO Gifts by Mode\", \"col\": 6}}, {\"id\": \"ncw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"NGO Volunteer Hours\", \"col\": 6}}, {\"id\": \"ncw0000019\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ncw0000020\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports and Masters</b></span>\", \"col\": 12}}, {\"id\": \"ncw0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Fundraising\", \"col\": 4}}, {\"id\": \"ncw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Funds and Campaigns\", \"col\": 4}}, {\"id\": \"ncw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Grants\", \"col\": 4}}, {\"id\": \"ncw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Programs\", \"col\": 4}}, {\"id\": \"ncw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Volunteers\", \"col\": 4}}, {\"id\": \"ncw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}, {\"id\": \"ncw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-12 20:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "NGO Connect",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fundraising",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Donor",
+   "link_count": 0,
+   "link_to": "NGO Donor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Donation",
+   "link_count": 0,
+   "link_to": "NGO Donation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pledge",
+   "link_count": 0,
+   "link_to": "NGO Pledge",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Recurring Donation",
+   "link_count": 0,
+   "link_to": "NGO Recurring Donation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gift Statement",
+   "link_count": 0,
+   "link_to": "NGO Gift Statement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Interaction",
+   "link_count": 0,
+   "link_to": "NGO Interaction",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Funds and Campaigns",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fund",
+   "link_count": 0,
+   "link_to": "NGO Fund",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fund Release",
+   "link_count": 0,
+   "link_to": "NGO Fund Release",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Campaign",
+   "link_count": 0,
+   "link_to": "NGO Campaign",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grants",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grant",
+   "link_count": 0,
+   "link_to": "NGO Grant",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Funder",
+   "link_count": 0,
+   "link_to": "NGO Funder",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grant Expense",
+   "link_count": 0,
+   "link_to": "NGO Grant Expense",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grant Report",
+   "link_count": 0,
+   "link_to": "NGO Grant Report",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Programs",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Program",
+   "link_count": 0,
+   "link_to": "NGO Program",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Project",
+   "link_count": 0,
+   "link_to": "NGO Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Beneficiary",
+   "link_count": 0,
+   "link_to": "NGO Beneficiary",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Record",
+   "link_count": 0,
+   "link_to": "NGO Service Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Indicator",
+   "link_count": 0,
+   "link_to": "NGO Indicator",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Volunteers",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Volunteer",
+   "link_count": 0,
+   "link_to": "NGO Volunteer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shift",
+   "link_count": 0,
+   "link_to": "NGO Shift",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Volunteer Hours",
+   "link_count": 0,
+   "link_to": "NGO Volunteer Hours",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Volunteer Skill",
+   "link_count": 0,
+   "link_to": "NGO Volunteer Skill",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shift Board",
+   "link_count": 0,
+   "link_to": "ngo-shift-board",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Connect Settings",
+   "link_count": 0,
+   "link_to": "NGO Connect Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "NGO Dashboard",
+   "link_count": 0,
+   "link_to": "ngo-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 9,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Donor Retention",
+   "link_count": 0,
+   "link_to": "NGO Donor Retention",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "LYBUNT and SYBUNT",
+   "link_count": 0,
+   "link_to": "NGO LYBUNT and SYBUNT",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Campaign Performance",
+   "link_count": 0,
+   "link_to": "NGO Campaign Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Gift Range Analysis",
+   "link_count": 0,
+   "link_to": "NGO Gift Range Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Fund Balances",
+   "link_count": 0,
+   "link_to": "NGO Fund Balances",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Grant Budget vs Actual",
+   "link_count": 0,
+   "link_to": "NGO Grant Budget vs Actual",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Grant Reporting Calendar",
+   "link_count": 0,
+   "link_to": "NGO Grant Reporting Calendar",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Volunteer Hours Summary",
+   "link_count": 0,
+   "link_to": "NGO Volunteer Hours Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Indicator Progress",
+   "link_count": 0,
+   "link_to": "NGO Indicator Progress",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-12 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Fundraising",
+ "name": "NGO Connect",
+ "number_cards": [
+  {
+   "label": "Gifts to Confirm",
+   "number_card_name": "NGO Gifts to Confirm"
+  },
+  {
+   "label": "Active Donors",
+   "number_card_name": "NGO Active Donors"
+  },
+  {
+   "label": "Open Pledges",
+   "number_card_name": "NGO Open Pledges"
+  },
+  {
+   "label": "Active Grants",
+   "number_card_name": "NGO Active Grants"
+  },
+  {
+   "label": "Active Beneficiaries",
+   "number_card_name": "NGO Active Beneficiaries"
+  },
+  {
+   "label": "Volunteer Applicants",
+   "number_card_name": "NGO Volunteer Applicants"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "NGO Manager"
+  },
+  {
+   "role": "NGO Fundraiser"
+  },
+  {
+   "role": "NGO Grants Officer"
+  },
+  {
+   "role": "NGO Program Officer"
+  },
+  {
+   "role": "NGO Volunteer Coordinator"
+  }
+ ],
+ "sequence_id": 26.0,
+ "shortcuts": [
+  {
+   "color": "Pink",
+   "doc_view": "",
+   "label": "NGO Dashboard",
+   "link_to": "ngo-dashboard",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Shift Board",
+   "link_to": "ngo-shift-board",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Donations",
+   "link_to": "NGO Donation",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Donors",
+   "link_to": "NGO Donor",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Grants",
+   "link_to": "NGO Grant",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Volunteers",
+   "link_to": "NGO Volunteer",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "NGO Connect"
+}
