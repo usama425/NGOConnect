@@ -1,0 +1,390 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "title",
+  "funder",
+  "program",
+  "project",
+  "cb_1",
+  "status",
+  "grants_officer",
+  "fund",
+  "currency",
+  "amounts_section",
+  "application_date",
+  "amount_requested",
+  "cb_2",
+  "decision_date",
+  "amount_awarded",
+  "cb_3",
+  "start_date",
+  "end_date",
+  "terms_section",
+  "indirect_rate",
+  "allowed_variance",
+  "cb_4",
+  "report_frequency",
+  "report_due_days",
+  "final_report_days",
+  "conditions",
+  "budget_section",
+  "budget",
+  "tranches_section",
+  "tranches",
+  "position_section",
+  "budget_total",
+  "received_to_date",
+  "cb_5",
+  "spent_to_date",
+  "balance",
+  "cb_6",
+  "time_elapsed",
+  "spend_rate",
+  "spending_status",
+  "next_report_due",
+  "outcome_section",
+  "decline_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "GRT-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "GRT-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "funder",
+   "fieldtype": "Link",
+   "label": "Funder",
+   "options": "NGO Funder",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Link",
+   "label": "Program",
+   "options": "NGO Program",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "NGO Project"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Prospect\nApplied\nAwarded\nActive\nClosed\nDeclined\nWithdrawn",
+   "default": "Prospect",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "grants_officer",
+   "fieldtype": "Link",
+   "label": "Grants Officer",
+   "options": "User"
+  },
+  {
+   "fieldname": "fund",
+   "fieldtype": "Link",
+   "label": "Fund",
+   "options": "NGO Fund",
+   "description": "The restricted fund for this grant; created when the grant is awarded."
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Application and Award"
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date"
+  },
+  {
+   "fieldname": "amount_requested",
+   "fieldtype": "Currency",
+   "label": "Amount Requested",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decision_date",
+   "fieldtype": "Date",
+   "label": "Decision Date"
+  },
+  {
+   "fieldname": "amount_awarded",
+   "fieldtype": "Currency",
+   "label": "Amount Awarded",
+   "options": "currency",
+   "bold": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "terms_section",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "fieldname": "indirect_rate",
+   "fieldtype": "Percent",
+   "label": "Indirect Cost Rate Allowed"
+  },
+  {
+   "fieldname": "allowed_variance",
+   "fieldtype": "Percent",
+   "label": "Line Variance Allowed without Approval",
+   "default": "10"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "report_frequency",
+   "fieldtype": "Select",
+   "label": "Interim Reports",
+   "options": "Quarterly\nHalf-Yearly\nYearly\nFinal Only",
+   "default": "Quarterly"
+  },
+  {
+   "fieldname": "report_due_days",
+   "fieldtype": "Int",
+   "label": "Reports Due (days after the period)",
+   "default": "30"
+  },
+  {
+   "fieldname": "final_report_days",
+   "fieldtype": "Int",
+   "label": "Final Report Due (days after the end)",
+   "default": "60"
+  },
+  {
+   "fieldname": "conditions",
+   "fieldtype": "Small Text",
+   "label": "Special Conditions"
+  },
+  {
+   "fieldname": "budget_section",
+   "fieldtype": "Section Break",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Table",
+   "label": "Budget",
+   "options": "NGO Grant Budget Line"
+  },
+  {
+   "fieldname": "tranches_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Tranches"
+  },
+  {
+   "fieldname": "tranches",
+   "fieldtype": "Table",
+   "label": "Tranches",
+   "options": "NGO Grant Tranche"
+  },
+  {
+   "fieldname": "position_section",
+   "fieldtype": "Section Break",
+   "label": "Position"
+  },
+  {
+   "fieldname": "budget_total",
+   "fieldtype": "Currency",
+   "label": "Budget Total",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "received_to_date",
+   "fieldtype": "Currency",
+   "label": "Received To Date",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "spent_to_date",
+   "fieldtype": "Currency",
+   "label": "Spent To Date",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "balance",
+   "fieldtype": "Currency",
+   "label": "Balance",
+   "options": "currency",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "time_elapsed",
+   "fieldtype": "Percent",
+   "label": "Time Elapsed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "spend_rate",
+   "fieldtype": "Percent",
+   "label": "Budget Spent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "spending_status",
+   "fieldtype": "Select",
+   "label": "Spending Status",
+   "options": "\nOn Track\nUnderspending\nOverspending",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "next_report_due",
+   "fieldtype": "Date",
+   "label": "Next Report Due",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "outcome_section",
+   "fieldtype": "Section Break",
+   "label": "Outcome",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "decline_reason",
+   "fieldtype": "Small Text",
+   "label": "Decline Reason"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Grants",
+ "name": "NGO Grant",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "NGO Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "NGO Grants Officer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "NGO Fundraiser",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "NGO Program Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "title,funder,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
