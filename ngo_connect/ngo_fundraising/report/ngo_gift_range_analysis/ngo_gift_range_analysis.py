@@ -13,8 +13,11 @@ def execute(filters=None):
 	"""The gift pyramid: how many gifts and donors fall in each size band, and what share of the money."""
 	filters = frappe._dict(filters or {})
 	start, end = date_range(filters)
-	query = {"docstatus": 1, "status": "Received", "donation_date": [">=", start]}
-	query["donation_date"] = ["between", [start, frappe.utils.add_days(end, -1)]]
+	query = {
+		"docstatus": 1,
+		"status": "Received",
+		"donation_date": ["between", [start, frappe.utils.add_days(end, -1)]],
+	}
 	for k in ("campaign", "fund"):
 		if filters.get(k):
 			query[k] = filters[k]
