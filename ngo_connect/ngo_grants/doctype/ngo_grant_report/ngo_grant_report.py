@@ -25,11 +25,7 @@ class NGOGrantReport(Document):
 
 	def update_grant(self):
 		if frappe.db.exists("NGO Grant", self.grant):
-			due = frappe.db.get_value(
-				"NGO Grant Report",
-				{"grant": self.grant, "status": ["in", ["Due", "In Progress", "Revision Requested"]]},
-				"min(due_date)",
-			)
+			due = grant_ops.next_report_due(self.grant)
 			frappe.db.set_value("NGO Grant", self.grant, "next_report_due", due, update_modified=False)
 
 	@frappe.whitelist()
