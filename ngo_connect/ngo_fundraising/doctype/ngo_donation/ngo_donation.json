@@ -1,0 +1,394 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "donor",
+  "donor_name",
+  "donation_date",
+  "cb_1",
+  "status",
+  "amount",
+  "currency",
+  "mode",
+  "reference_no",
+  "designation_section",
+  "campaign",
+  "fund",
+  "cb_2",
+  "anonymous",
+  "tribute_type",
+  "tribute_name",
+  "allocations_section",
+  "allocations",
+  "in_kind_section",
+  "in_kind_description",
+  "cb_3",
+  "valuation_basis",
+  "receipt_section",
+  "benefit_value",
+  "deductible_amount",
+  "cb_4",
+  "receipt_number",
+  "receipt_sent_on",
+  "thank_you_sent",
+  "links_section",
+  "pledge",
+  "recurring_donation",
+  "cb_5",
+  "matching_for",
+  "source",
+  "online_reference",
+  "refund_section",
+  "refund_date",
+  "refund_reason",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DON-.YYYY.-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "DON-.YYYY.-.#####"
+  },
+  {
+   "fieldname": "donor",
+   "fieldtype": "Link",
+   "label": "Donor",
+   "options": "NGO Donor",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "donor_name",
+   "fieldtype": "Data",
+   "label": "Donor Name",
+   "fetch_from": "donor.donor_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "donation_date",
+   "fieldtype": "Date",
+   "label": "Donation Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending Payment\nReceived\nRefunded\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "options": "currency",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "Cash\nCheque\nBank Transfer\nCard\nOnline\nDirect Debit\nPayroll Giving\nIn Kind\nOther",
+   "default": "Bank Transfer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reference_no",
+   "fieldtype": "Data",
+   "label": "Payment Reference"
+  },
+  {
+   "fieldname": "designation_section",
+   "fieldtype": "Section Break",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Link",
+   "label": "Campaign",
+   "options": "NGO Campaign",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "fund",
+   "fieldtype": "Link",
+   "label": "Fund",
+   "options": "NGO Fund",
+   "in_standard_filter": 1,
+   "description": "Leave empty to use the campaign fund or the default fund."
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "anonymous",
+   "fieldtype": "Check",
+   "label": "Anonymous",
+   "description": "Hide the donor name in public lists and campaign walls."
+  },
+  {
+   "fieldname": "tribute_type",
+   "fieldtype": "Select",
+   "label": "Tribute",
+   "options": "\nIn Honour Of\nIn Memory Of"
+  },
+  {
+   "fieldname": "tribute_name",
+   "fieldtype": "Data",
+   "label": "Tribute Name",
+   "depends_on": "eval:doc.tribute_type"
+  },
+  {
+   "fieldname": "allocations_section",
+   "fieldtype": "Section Break",
+   "label": "Split across Funds",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "allocations",
+   "fieldtype": "Table",
+   "label": "Allocations",
+   "options": "NGO Donation Allocation",
+   "description": "Optional. The rest goes to the fund above."
+  },
+  {
+   "fieldname": "in_kind_section",
+   "fieldtype": "Section Break",
+   "label": "In Kind",
+   "depends_on": "eval:doc.mode=='In Kind'"
+  },
+  {
+   "fieldname": "in_kind_description",
+   "fieldtype": "Small Text",
+   "label": "What Was Given"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valuation_basis",
+   "fieldtype": "Data",
+   "label": "Valuation Basis",
+   "description": "How the value was set, e.g. invoice or market price."
+  },
+  {
+   "fieldname": "receipt_section",
+   "fieldtype": "Section Break",
+   "label": "Tax Receipt"
+  },
+  {
+   "fieldname": "benefit_value",
+   "fieldtype": "Currency",
+   "label": "Value of Benefits Received",
+   "options": "currency",
+   "description": "e.g. the dinner at a fundraising gala; it is not deductible."
+  },
+  {
+   "fieldname": "deductible_amount",
+   "fieldtype": "Currency",
+   "label": "Deductible Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receipt_number",
+   "fieldtype": "Data",
+   "label": "Receipt Number",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "receipt_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Receipt Sent On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "thank_you_sent",
+   "fieldtype": "Check",
+   "label": "Thank You Sent",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Links",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "pledge",
+   "fieldtype": "Link",
+   "label": "Pledge",
+   "options": "NGO Pledge"
+  },
+  {
+   "fieldname": "recurring_donation",
+   "fieldtype": "Link",
+   "label": "Recurring Donation",
+   "options": "NGO Recurring Donation"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "matching_for",
+   "fieldtype": "Link",
+   "label": "Matches Gift",
+   "options": "NGO Donation",
+   "description": "Set on the employer gift that matches an employee gift."
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Desk\nDonation Page\nRecurring\nImport",
+   "default": "Desk",
+   "read_only": 1
+  },
+  {
+   "fieldname": "online_reference",
+   "fieldtype": "Data",
+   "label": "Online Payment Reference",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "refund_section",
+   "fieldtype": "Section Break",
+   "label": "Refund",
+   "collapsible": 1,
+   "depends_on": "eval:doc.status=='Refunded'"
+  },
+  {
+   "fieldname": "refund_date",
+   "fieldtype": "Date",
+   "label": "Refund Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "refund_reason",
+   "fieldtype": "Small Text",
+   "label": "Refund Reason",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "NGO Donation",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Fundraising",
+ "name": "NGO Donation",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "NGO Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "NGO Fundraiser",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "NGO Grants Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "donor,donor_name,campaign,fund",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "donor_name",
+ "track_changes": 1
+}

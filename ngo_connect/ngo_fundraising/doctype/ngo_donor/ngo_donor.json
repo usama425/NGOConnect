@@ -1,0 +1,399 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "donor_name",
+  "donor_type",
+  "email",
+  "phone",
+  "cb_1",
+  "status",
+  "segment",
+  "rfm_score",
+  "owner_user",
+  "address_section",
+  "address_line",
+  "city",
+  "cb_2",
+  "postal_code",
+  "country",
+  "consent_section",
+  "email_optin",
+  "post_optin",
+  "sms_optin",
+  "do_not_contact",
+  "cb_3",
+  "wants_receipts",
+  "tax_id",
+  "consent_date",
+  "employer",
+  "matching_section",
+  "matching_ratio",
+  "cb_4",
+  "matching_cap",
+  "giving_section",
+  "first_gift_date",
+  "last_gift_date",
+  "gift_count",
+  "cb_5",
+  "total_given",
+  "given_this_year",
+  "given_last_year",
+  "cb_6",
+  "largest_gift",
+  "average_gift",
+  "currency",
+  "portal_section",
+  "user",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DNR-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "DNR-.#####"
+  },
+  {
+   "fieldname": "donor_name",
+   "fieldtype": "Data",
+   "label": "Donor Name",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "donor_type",
+   "fieldtype": "Select",
+   "label": "Donor Type",
+   "options": "Individual\nOrganisation\nFoundation\nCorporate\nGovernment",
+   "default": "Individual",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Prospect\nActive\nLapsed\nDo Not Contact",
+   "default": "Prospect",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "segment",
+   "fieldtype": "Select",
+   "label": "RFM Segment",
+   "options": "\nChampions\nLoyal\nPotential Loyal\nNew\nAt Risk\nCannot Lose\nHibernating\nLost\nNeeds Attention",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "rfm_score",
+   "fieldtype": "Data",
+   "label": "RFM Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "owner_user",
+   "fieldtype": "Link",
+   "label": "Relationship Manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "address_section",
+   "fieldtype": "Section Break",
+   "label": "Address",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "address_line",
+   "fieldtype": "Data",
+   "label": "Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "consent_section",
+   "fieldtype": "Section Break",
+   "label": "Consent and Receipts"
+  },
+  {
+   "fieldname": "email_optin",
+   "fieldtype": "Check",
+   "label": "May Email"
+  },
+  {
+   "fieldname": "post_optin",
+   "fieldtype": "Check",
+   "label": "May Post"
+  },
+  {
+   "fieldname": "sms_optin",
+   "fieldtype": "Check",
+   "label": "May Text"
+  },
+  {
+   "fieldname": "do_not_contact",
+   "fieldtype": "Check",
+   "label": "Do Not Contact"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wants_receipts",
+   "fieldtype": "Check",
+   "label": "Wants Tax Receipts",
+   "default": "1"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Tax ID"
+  },
+  {
+   "fieldname": "consent_date",
+   "fieldtype": "Date",
+   "label": "Consent Date"
+  },
+  {
+   "fieldname": "employer",
+   "fieldtype": "Link",
+   "label": "Employer",
+   "options": "NGO Donor",
+   "description": "The company that matches this donor gifts."
+  },
+  {
+   "fieldname": "matching_section",
+   "fieldtype": "Section Break",
+   "label": "Matching Gifts",
+   "depends_on": "eval:doc.donor_type!='Individual'"
+  },
+  {
+   "fieldname": "matching_ratio",
+   "fieldtype": "Float",
+   "label": "Matching Ratio",
+   "default": "0",
+   "description": "1 matches one to one; 0 does not match."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "matching_cap",
+   "fieldtype": "Currency",
+   "label": "Yearly Cap per Employee",
+   "options": "currency"
+  },
+  {
+   "fieldname": "giving_section",
+   "fieldtype": "Section Break",
+   "label": "Giving"
+  },
+  {
+   "fieldname": "first_gift_date",
+   "fieldtype": "Date",
+   "label": "First Gift Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_gift_date",
+   "fieldtype": "Date",
+   "label": "Last Gift Date",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gift_count",
+   "fieldtype": "Int",
+   "label": "Gifts",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_given",
+   "fieldtype": "Currency",
+   "label": "Total Given",
+   "options": "currency",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "given_this_year",
+   "fieldtype": "Currency",
+   "label": "Given This Year",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "given_last_year",
+   "fieldtype": "Currency",
+   "label": "Given Last Year",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "largest_gift",
+   "fieldtype": "Currency",
+   "label": "Largest Gift",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_gift",
+   "fieldtype": "Currency",
+   "label": "Average Gift",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "hidden": 1
+  },
+  {
+   "fieldname": "portal_section",
+   "fieldtype": "Section Break",
+   "label": "Portal",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Website User",
+   "options": "User",
+   "description": "Lets the donor see their gifts and receipts at /my-giving."
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NGO Fundraising",
+ "name": "NGO Donor",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "NGO Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "NGO Fundraiser",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "NGO Grants Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "NGO Program Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "donor_name,email,phone",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "donor_name",
+ "track_changes": 1
+}
