@@ -1,7 +1,7 @@
 frappe.provide("ngo_connect");
 
 // where the desk lives: /desk from Frappe v16, /app before
-ngo_connect.desk = "/desk";
+ngo_connect.desk = "/app";
 
 ngo_connect.COLORS = {
 	Draft: "gray",
