@@ -37,7 +37,7 @@ def validate_donation(doc) -> None:
 			frappe.throw(
 				_("{0} is not the employer of the donor of {1}.").format(doc.donor, doc.matching_for)
 			)
-	if doc.docstatus == 0 and doc.status not in ("Pending Payment",):
+	if doc.docstatus == 0 and doc.status != "Pending Payment":
 		doc.status = "Draft"
 
 
