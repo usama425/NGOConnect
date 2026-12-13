@@ -72,7 +72,9 @@ def form_url(doctype: str, name: str, full: bool = False) -> str:
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("ngo-connect-settings"), _("NGO Connect Settings"))
+	url = desk_url("ngo-connect-settings")
+	label = _("NGO Connect Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def brand_name() -> str:
