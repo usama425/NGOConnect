@@ -22,8 +22,7 @@ def execute(filters=None):
 	for grant in grants:
 		title, currency = frappe.db.get_value("NGO Grant", grant, ["title", "currency"])
 		lines = budget_vs_actual(grant, filters.get("to_date"))
-		for line in lines:
-			rows.append(dict(line, grant=grant, title=title, currency=currency, indent=1))
+		rows.extend(dict(line, grant=grant, title=title, currency=currency, indent=1) for line in lines)
 		rows.append(
 			{
 				"grant": grant,

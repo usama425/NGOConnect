@@ -10,8 +10,8 @@ from frappe.utils import flt
 class NGOConnectSettings(Document):
 	def validate(self):
 		amounts = []
-		for part in (self.suggested_amounts or "").split(","):
-			part = part.strip()
+		for raw in (self.suggested_amounts or "").split(","):
+			part = raw.strip()
 			if not part:
 				continue
 			try:
