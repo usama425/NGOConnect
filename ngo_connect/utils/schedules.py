@@ -38,8 +38,8 @@ def allocate(instalments: list[dict], payment: float) -> tuple[list[dict], float
 	"""Apply a payment to instalments oldest first: [{"due_date", "amount", "paid"}] → (updated, left over)."""
 	left = round(payment, 2)
 	out = []
-	for row in sorted(instalments, key=lambda r: r["due_date"]):
-		row = dict(row)
+	for instalment in sorted(instalments, key=lambda r: r["due_date"]):
+		row = dict(instalment)
 		open_amount = round(row["amount"] - row.get("paid", 0), 2)
 		take = min(open_amount, left) if open_amount > 0 else 0
 		row["paid"] = round(row.get("paid", 0) + take, 2)
